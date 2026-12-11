@@ -1,86 +1,116 @@
+/**
+ * Gift content. Each gift lives at `/:slug` and is only reachable by its link —
+ * the landing page never lists recipients outside local development.
+ *
+ * Copy rules: no prices, voucher codes or wording that implies anything has
+ * already been bought or booked.
+ */
+
+export type GiftTheme = 'evergreen' | 'cafe';
+
+/** A plain line (supports **bold**), or a menu-style line with a right-hand detail. */
+export type GiftItem = string | { label: string; detail: string };
+
+export type GiftSection = {
+  heading: string;
+  items: GiftItem[];
+};
+
 export type Gift = {
   slug: string;
   recipientName: string;
+  theme: GiftTheme;
   title: string;
-  subtitle: string;
-  intro: string; // Used for the paragraph below title
-  heroImage: string;
-  whatsIncludedTitle: string;
-  whatsIncludedItems: string[];
-  extraSectionTitle?: string;
-  extraSectionItems?: string[];
-  isChristmas?: boolean; // New flag for Christmas styling
-  revealType?: 'climb' | 'unwrap'; // New property to force specific reveal type
-  climberImage?: string; // Optional custom image for climber
+  subtitle?: string;
+  /** A personal note, shown as the first thing on the card. */
+  message?: string;
+  intro?: string;
+  heroImage?: string;
+  /** Optional round sticker on the poster, e.g. a city name. Decorative. */
+  badge?: string;
+  sections: GiftSection[];
+  link?: { href: string; label: string };
+  signOff: string;
 };
+
+const mourneClimbing = {
+  title: 'Intro to Outdoor Rock Climbing – Mourne Mountains',
+  intro:
+    'A full-day guided outdoor climbing experience for beginners or indoor climbers ready for real rock. Scenic cliffs, fresh air, real adventure. A proper day out in one of Northern Ireland’s most stunning locations.',
+  heroImage: '/mournes-climb.svg',
+  sections: [
+    {
+      heading: 'What’s Included',
+      items: [
+        'Fitting a climbing harness & equipment overview',
+        'Introduction to the **belay system**',
+        '**Full day of outdoor climbing**',
+        'Stunning **Mourne Mountains location**',
+      ],
+    },
+    {
+      heading: 'Suggested 2026 Dates',
+      items: ['Sunday 8th March 2026', 'Sunday 12th April 2026'],
+    },
+  ],
+} satisfies Partial<Gift>;
 
 export const gifts: Gift[] = [
   {
-    slug: 'brother', // Keeping slug as 'brother' for now to avoid breaking existing links unless requested, but changing recipient name
+    // Slug stays 'brother' so Conor's existing link keeps working.
+    slug: 'brother',
     recipientName: 'Conor',
-    title: 'INTRO TO OUTDOOR ROCK CLIMBING – MOURNE MOUNTAINS',
-    subtitle: '', 
-    intro:
-      'A full-day guided outdoor climbing experience for beginners or indoor climbers ready for real rock. Scenic cliffs, fresh air, real adventure. A proper day out in one of Northern Ireland’s most stunning locations.',
-    heroImage: '/mournes-climb.svg',
-    whatsIncludedTitle: 'What’s Included',
-    whatsIncludedItems: [
-      'Fitting a climbing harness & equipment overview',
-      'Introduction to the <strong>belay system</strong>',
-      '<strong>Full day of outdoor climbing</strong>',
-      'Stunning <strong>Mourne Mountains location</strong>',
+    theme: 'cafe',
+    title: 'Coffee cupping',
+    subtitle: 'at Café Capitale, with Black Potion Coffee',
+    badge: 'Bruxelles',
+    message:
+      'Happy Christmas, Conor! A wee something for when you get to Brussels: a coffee tasting and a look around the roastery at Café Capitale. You can pick a Saturday once you’re settled.',
+    sections: [
+      {
+        heading: 'On the menu',
+        items: [
+          { label: 'Guided coffee cupping', detail: 'Tasting' },
+          { label: 'A look around the roastery', detail: 'Tour' },
+          { label: 'Start to finish', detail: 'Up to 75 min' },
+        ],
+      },
+      {
+        heading: 'When',
+        items: [{ label: 'Open date', detail: 'Your pick' }],
+      },
     ],
-    extraSectionTitle: 'Suggested 2026 Dates',
-    extraSectionItems: [
-      'Sunday 8th March 2026',
-      'Sunday 12th April 2026',
-    ],
-    isChristmas: true,
-    revealType: 'climb', // Conor gets the climb (classic)
-    // climberImage removed to fallback to Santa emoji
+    signOff: '— Eoin',
   },
   {
     slug: 'mark',
     recipientName: 'Mark',
-    title: 'INTRO TO OUTDOOR ROCK CLIMBING – MOURNE MOUNTAINS',
-    subtitle: '', 
-    intro:
-      'A full-day guided outdoor climbing experience for beginners or indoor climbers ready for real rock. Scenic cliffs, fresh air, real adventure. A proper day out in one of Northern Ireland’s most stunning locations.',
-    heroImage: '/mournes-climb.svg',
-    whatsIncludedTitle: 'What’s Included',
-    whatsIncludedItems: [
-      'Fitting a climbing harness & equipment overview',
-      'Introduction to the <strong>belay system</strong>',
-      '<strong>Full day of outdoor climbing</strong>',
-      'Stunning <strong>Mourne Mountains location</strong>',
-    ],
-    extraSectionTitle: 'Suggested 2026 Dates',
-    extraSectionItems: [
-      'Sunday 8th March 2026',
-      'Sunday 12th April 2026',
-    ],
-    isChristmas: true,
-    revealType: 'unwrap', // Mark gets the unwrap
+    theme: 'evergreen',
+    ...mourneClimbing,
+    signOff: 'Merry Christmas!',
   },
   {
     slug: 'mum',
     recipientName: 'Mum',
-    title: 'COOKERY CLASS FOR TWO – WATERMAN HOUSE',
+    theme: 'evergreen',
+    title: 'Cookery Class for Two – Waterman House',
     subtitle: 'Niall McKenna’s Cookery School, Belfast',
     intro:
       'A hands-on cookery class we’ll do together at Waterman House. We’ll pick the theme later—just a fun day cooking, learning, and eating side by side.',
-    heroImage: '/mournes-climb.svg', // Swap to a Waterman image if added later
-    whatsIncludedTitle: 'What’s Planned',
-    whatsIncludedItems: [
-      'Cookery class for two at Waterman House',
+    sections: [
+      {
+        heading: 'What’s Planned',
+        items: ['Cookery class for two at Waterman House'],
+      },
+      {
+        heading: 'Notes & Dates',
+        items: [
+          'Venue: Waterman House, Belfast',
+          'We’ll pick the class and date when you’re ready',
+        ],
+      },
     ],
-    extraSectionTitle: 'Notes & Dates',
-    extraSectionItems: [
-      'Venue: Waterman House, Belfast',
-      'We’ll pick the class and date when you’re ready',
-    ],
-    isChristmas: true,
-    revealType: 'unwrap',
+    signOff: 'Merry Christmas!',
   },
 ];
 

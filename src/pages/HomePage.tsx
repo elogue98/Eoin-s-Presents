@@ -1,31 +1,48 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { gifts } from '../data/gifts';
+import { SEASON, SITE_NAME } from '../site';
 
 export function HomePage() {
+  useEffect(() => {
+    document.title = SITE_NAME;
+  }, []);
+
   return (
-    <div className="page-shell-enhanced">
-      <div className="reveal-card-enhanced" style={{ maxWidth: '480px' }}>
-        <p className="eyebrow-enhanced">Eoin&apos;s Presents 🎁</p>
-        <h1 className="title-enhanced" style={{ textAlign: 'center' }}>Welcome!</h1>
-        <p className="subtitle-enhanced" style={{ textAlign: 'center', marginBottom: '24px' }}>
-          If you have a personalised link, open it to reveal your surprise. Each link is crafted for
-          a specific person and gift.
-        </p>
-        
-        <div style={{ width: '100%', borderTop: '2px dashed #e2e8f0', margin: '20px 0', paddingTop: '20px' }}>
-            <p className="subtitle-enhanced" style={{ fontSize: '0.9rem', marginBottom: '12px', textAlign: 'center' }}>
-                Testing links for convenience:
-            </p>
-            <div className="link-grid">
-            {gifts.map((gift) => (
-                <Link key={gift.slug} className="chip" to={`/${gift.slug}`}>
-                /{gift.slug}
-                </Link>
-            ))}
-            </div>
+    <main className="stage theme-evergreen">
+      <div className="home">
+        <p className="tag">{SEASON}</p>
+        <h1 className="shout shout--compact">
+          Eoin’s <span className="shout__outline">Presents</span>
+        </h1>
+
+        <div className="home__panel">
+          <span className="home__sticker" aria-hidden="true">
+            Ho
+            <br />
+            ho
+            <br />
+            ho
+          </span>
+          <p className="home__lede">
+            Got a link from Eoin? Open it on your phone and there’s a present waiting for you.
+          </p>
+          <p className="home__note">Each one is just for the person it was sent to.</p>
         </div>
+
+        {/* Recipient links are a local convenience only; never shown on the live site. */}
+        {import.meta.env.DEV && (
+          <nav className="dev-links" aria-label="Development links">
+            <span>Dev only:</span>
+            {gifts.map((gift) => (
+              <Link key={gift.slug} to={`/${gift.slug}`}>
+                /{gift.slug}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
-    </div>
+    </main>
   );
 }
 
