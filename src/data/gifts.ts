@@ -84,7 +84,7 @@ export const gifts: Gift[] = [
     theme: 'cafe',
     title: 'Coffee cupping',
     subtitle: 'at Café Capitale, Brussels',
-    message: 'A coffee tasting and roastery tour for two. Just pick a Saturday!',
+    message: 'A coffee tasting for the two of you. Just pick a Saturday!',
     booking: {
       email: 'office@bpc.coffee',
       dates: [
