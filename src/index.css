@@ -763,9 +763,94 @@ img {
 
 .poster__minor-link {
   align-self: center;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
   color: var(--ink);
   font-size: 0.95rem;
   font-weight: 500;
+}
+
+/* Pop-up with the longer details. */
+.info {
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(680px, calc(100dvh - 48px));
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.info::backdrop {
+  background: rgb(6 40 31 / 75%);
+}
+
+.info__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 20px 22px;
+}
+
+.info__header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -20px;
+  padding: 12px 14px 12px 20px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--accent);
+}
+
+.info__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.info__close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.info__facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0;
+  border-block: 2px solid var(--ink);
+}
+
+.info__facts > div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+}
+
+.info__facts dt {
+  font-weight: 700;
+}
+
+.info__facts dd {
+  margin: 0;
 }
 
 .poster__sign {

@@ -4,7 +4,7 @@ import { NightScene } from '../components/Festive';
 import GiftBox from '../components/GiftBox';
 import GiftCard from '../components/GiftCard';
 import { getGiftBySlug, type Gift } from '../data/gifts';
-import { playBells } from '../jingle';
+import { playJingleBells, playShake } from '../jingle';
 import { SITE_NAME } from '../site';
 import NotFoundPage from './NotFoundPage';
 
@@ -40,8 +40,10 @@ function GiftExperience({ gift }: { gift: Gift }) {
       setIsOpen(true);
       return;
     }
-    playBells(shakes + 1 === SHAKES_TO_OPEN ? 'jingle' : 'rattle');
-    setShakes(shakes + 1);
+    const next = shakes + 1;
+    if (next === SHAKES_TO_OPEN) playJingleBells();
+    else playShake(next);
+    setShakes(next);
   };
 
   return (

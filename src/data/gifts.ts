@@ -16,8 +16,15 @@ export type GiftSection = {
   items: GiftItem[];
 };
 
-/** `minor` links show as small text rather than a button. */
-export type GiftLink = { href: string; label: string; minor?: boolean };
+export type GiftLink = { href: string; label: string };
+
+/** Longer details, tucked behind a text button showing `title`. */
+export type GiftInfo = {
+  title: string;
+  intro: string[];
+  facts: { label: string; detail: string }[];
+  notes: string[];
+};
 
 /** Dates to choose from; tapping one starts an email asking for that date. */
 export type GiftBooking = {
@@ -43,6 +50,7 @@ export type Gift = {
   booking?: GiftBooking;
   sections: GiftSection[];
   links?: GiftLink[];
+  info?: GiftInfo;
   signOff: string;
 };
 
@@ -76,7 +84,7 @@ export const gifts: Gift[] = [
     theme: 'cafe',
     title: 'Coffee cupping',
     subtitle: 'at Café Capitale, Brussels',
-    message: 'A coffee tasting for the two of you. It’s all paid for, just pick a Saturday!',
+    message: 'A coffee tasting and roastery tour for two. Just pick a Saturday!',
     booking: {
       email: 'office@bpc.coffee',
       dates: [
@@ -89,20 +97,37 @@ export const gifts: Gift[] = [
         '2027-03-06',
         '2027-03-20',
       ],
-      subject: 'Coffee cupping for two: Conor & Maria',
+      subject: 'Cupping booking, order #1224',
       body: (date) =>
-        `Bonjour,\r\n\r\nWe have a gift voucher for a coffee cupping for two at Café Capitale, from Eoin. We would like to come on ${date}, 09:30 – 11:00.\r\n\r\nMerci,\r\nConor & Maria`,
-      details: '09:30 – 11:00, in French or English\nRue du Midi 45, 1000 Brussels',
+        `Bonjour,\r\n\r\nWe’d like to book our coffee cupping at Café Capitale for ${date} at 09:30, please. It’s for two people, order #1224 (XMAS gift - cupping).\r\n\r\nCould you confirm that this date works?\r\n\r\nMerci,\r\nConor & Maria`,
+      details: 'Saturdays at 09:30, in French or English\nRue du Midi 45, 1000 Brussels',
     },
     sections: [],
-    links: [
-      { href: '/conor-maria-coffee-cupping.pdf', label: 'Open your voucher' },
-      {
-        href: 'https://blackpotioncoffee.com/products/coffee-cupping-at-cafe-capitale?variant=58535121060183',
-        label: 'What’s a cupping?',
-        minor: true,
-      },
-    ],
+    links: [{ href: '/conor-maria-coffee-cupping.pdf', label: 'Open your voucher' }],
+    info: {
+      title: 'What’s a cupping?',
+      intro: [
+        'Join our coffee tasting and roastery tour to explore the world of coffee. You will taste different coffees from different origins and learn how we at Black Potion Roasters highlight the natural flavours of coffee.',
+        'As part of the event you will take part in a cupping session – a method of brewing and tasting coffee that allows us to closely analyse and compare its flavour, aroma, and mouthfeel.',
+        'We will also give you a tour of our roastery, where you will get an inside look at how we work. During the tour, we will guide you through the different steps of the roasting process.',
+        'No prior knowledge or experience is required. This course is for anyone who loves coffee and wants to learn more.',
+      ],
+      facts: [
+        { label: 'Language', detail: 'French • English' },
+        { label: 'Duration', detail: 'Up to 75 minutes' },
+        { label: 'Time', detail: 'We start at 09:30 on Saturdays' },
+        { label: 'Location', detail: 'Rue du Midi, 45, Brussels' },
+        {
+          label: 'Accessibility',
+          detail:
+            'We are located on the second Bar, in front of the roaster machine. Please feel free to let us know about any accessibility needs or if you have questions regarding this.',
+        },
+      ],
+      notes: [
+        'Please note that your booking is binding, and the full fee applies even if you’re unable to attend, as your place is reserved especially for you.',
+        'Join us at the tasting table and explore coffees from the current collection. We’ll talk about where they come from, how they were processed, and different ways to brew them. Our tastings are relaxed and small-scale, with plenty of room to ask questions, taste together, and learn a little more about coffee.',
+      ],
+    },
     signOff: '— Eoin',
   },
   {

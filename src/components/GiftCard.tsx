@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import type { Gift, GiftBooking, GiftItem } from '../data/gifts';
+import GiftInfo from './GiftInfo';
 
 /** Renders `**bold**` segments as <strong>; everything else as plain text. */
 function renderInline(text: string): ReactNode {
@@ -42,12 +43,14 @@ function Booking({ booking }: { booking: GiftBooking }) {
       <h2 className="booking__title">Tap a date to book it by email</h2>
       <ul className="booking__dates">
         {dates.map((date) => {
-          const full = date.toLocaleDateString('en-GB', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          });
+          const full = date
+            .toLocaleDateString('en-GB', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
+            .replace(',', '');
           const href = `mailto:${booking.email}?subject=${encodeURIComponent(booking.subject)}&body=${encodeURIComponent(booking.body(full))}`;
           return (
             <li key={full}>
@@ -120,16 +123,18 @@ export function GiftCard({ gift }: { gift: Gift }) {
       {gift.links?.map((link) => (
         <a
           key={link.href}
-          className={link.minor ? 'poster__minor-link' : 'button'}
+          className="button"
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
         >
           {link.label}
           <span className="visually-hidden"> (opens in a new tab)</span>
-          {!link.minor && <span aria-hidden="true">↗</span>}
+          <span aria-hidden="true">↗</span>
         </a>
       ))}
+
+      {gift.info && <GiftInfo info={gift.info} />}
 
       <footer className="poster__sign">{gift.signOff}</footer>
     </article>
