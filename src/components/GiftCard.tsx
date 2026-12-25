@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
-import type { Gift, GiftItem } from '../data/gifts';
+import type { Gift, GiftBooking, GiftItem } from '../data/gifts';
 
 /** Renders `**bold**` segments as <strong>; everything else as plain text. */
 function renderInline(text: string): ReactNode {
@@ -31,6 +31,43 @@ function Item({ item }: { item: GiftItem }) {
   );
 }
 
+function Booking({ booking }: { booking: GiftBooking }) {
+  const now = new Date();
+  const dates = booking.dates
+    .map((iso) => new Date(`${iso}T09:00:00`))
+    .filter((date) => date > now);
+
+  return (
+    <section className="booking">
+      <h2 className="booking__title">Tap a date to book it by email</h2>
+      <ul className="booking__dates">
+        {dates.map((date) => {
+          const full = date.toLocaleDateString('en-GB', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          });
+          const href = `mailto:${booking.email}?subject=${encodeURIComponent(booking.subject)}&body=${encodeURIComponent(booking.body(full))}`;
+          return (
+            <li key={full}>
+              <a className="booking__date" href={href} aria-label={`Email to book ${full}`}>
+                <span className="booking__day">{date.getDate()}</span>
+                {date.toLocaleDateString('en-GB', { month: 'short' })}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="booking__details">
+        {booking.details}
+        {'\n'}
+        <a href={`mailto:${booking.email}`}>{booking.email}</a>
+      </p>
+    </section>
+  );
+}
+
 export function GiftCard({ gift }: { gift: Gift }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -55,11 +92,6 @@ export function GiftCard({ gift }: { gift: Gift }) {
           {renderTitle(gift.title)}
         </h1>
         {gift.subtitle && <p className="poster__sub">{gift.subtitle}</p>}
-        {gift.badge && (
-          <span className="poster__badge" aria-hidden="true">
-            {gift.badge}
-          </span>
-        )}
       </header>
 
       {gift.message && <p className="poster__message">{gift.message}</p>}
@@ -83,21 +115,21 @@ export function GiftCard({ gift }: { gift: Gift }) {
         </section>
       ))}
 
-      {gift.links?.map((link) => {
-        const isMail = link.href.startsWith('mailto:');
-        return (
-          <a
-            key={link.href}
-            className="button"
-            href={link.href}
-            {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}
-          >
-            {link.label}
-            {!isMail && <span className="visually-hidden"> (opens in a new tab)</span>}
-            <span aria-hidden="true">{isMail ? '→' : '↗'}</span>
-          </a>
-        );
-      })}
+      {gift.booking && <Booking booking={gift.booking} />}
+
+      {gift.links?.map((link) => (
+        <a
+          key={link.href}
+          className={link.minor ? 'poster__minor-link' : 'button'}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {link.label}
+          <span className="visually-hidden"> (opens in a new tab)</span>
+          {!link.minor && <span aria-hidden="true">↗</span>}
+        </a>
+      ))}
 
       <footer className="poster__sign">{gift.signOff}</footer>
     </article>

@@ -1,42 +1,39 @@
-import { useId } from 'react';
+import { Confetti } from './Festive';
 
 type GiftBoxProps = {
+  /** How many times it has been shaken so far. */
+  shakes: number;
   isOpening: boolean;
-  onOpen: () => void;
+  onTap: () => void;
 };
 
 /**
- * The wrapped present. One short CSS animation runs when `isOpening` is set:
- * the sticker peels off and the box bursts away (see index.css, ~800ms).
+ * The wrapped present. Each tap shakes it harder and loosens the lid; once
+ * `isOpening` is set the lid flies off in a burst of confetti (see index.css).
  */
-export function GiftBox({ isOpening, onOpen }: GiftBoxProps) {
-  const pathId = useId();
-
+export function GiftBox({ shakes, isOpening, onTap }: GiftBoxProps) {
   return (
     <button
       type="button"
-      className={`giftbox${isOpening ? ' is-opening' : ''}`}
-      onClick={onOpen}
+      className={`giftbox giftbox--shake-${shakes}${isOpening ? ' is-opening' : ''}`}
+      onClick={onTap}
       aria-disabled={isOpening}
-      aria-label="Open your present"
+      aria-label="Shake your present to open it"
     >
-      <span className="giftbox__ribbon giftbox__ribbon--v" aria-hidden="true" />
-      <span className="giftbox__ribbon giftbox__ribbon--h" aria-hidden="true" />
-      <span className="sticker" aria-hidden="true">
-        <svg className="sticker__ring" viewBox="0 0 100 100">
-          <defs>
-            <path id={pathId} d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
-          </defs>
-          <text>
-            <textPath href={`#${pathId}`}>TAP · TAP · TAP · TAP · TAP · TAP ·</textPath>
-          </text>
-        </svg>
-        <span className="sticker__text">
-          Open
-          <br />
-          me
+      <span className="giftbox__rays" aria-hidden="true" />
+      <span className="giftbox__inner" aria-hidden="true">
+        <span className="giftbox__glow" />
+        <span className="giftbox__body" />
+        <span className="giftbox__lid">
+          <svg className="giftbox__bow" viewBox="0 0 140 70">
+            <path d="M70 58C40 66 8 56 10 30S52 8 70 52Z" />
+            <path d="M70 58C100 66 132 56 130 30S88 8 70 52Z" />
+            <path d="M70 58C52 54 34 46 34 36M70 58C88 54 106 46 106 36" fill="none" />
+            <rect x="56" y="40" width="28" height="27" rx="8" />
+          </svg>
         </span>
       </span>
+      {isOpening && <Confetti />}
     </button>
   );
 }

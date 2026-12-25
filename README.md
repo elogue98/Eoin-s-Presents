@@ -1,6 +1,6 @@
 # Eoin&apos;s Presents
 
-A tiny Vite + React + TypeScript site for sharing “experience” gifts. Each recipient has a personalised URL that opens on a wrapped present; tapping it plays one short opening animation and shows their gift poster. Reduced-motion users get the poster straight away.
+A tiny Vite + React + TypeScript site for sharing “experience” gifts. Each recipient has a personalised URL that opens on a wrapped present; three taps shake it open (with bells) and show their gift card. Reduced-motion users get the card on the first tap.
 
 ## Getting started
 

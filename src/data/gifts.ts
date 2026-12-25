@@ -16,7 +16,19 @@ export type GiftSection = {
   items: GiftItem[];
 };
 
-export type GiftLink = { href: string; label: string };
+/** `minor` links show as small text rather than a button. */
+export type GiftLink = { href: string; label: string; minor?: boolean };
+
+/** Dates to choose from; tapping one starts an email asking for that date. */
+export type GiftBooking = {
+  email: string;
+  /** ISO dates (YYYY-MM-DD). Ones that have passed are hidden. */
+  dates: string[];
+  subject: string;
+  body: (date: string) => string;
+  /** Time and place; line breaks are kept. */
+  details: string;
+};
 
 export type Gift = {
   slug: string;
@@ -28,8 +40,7 @@ export type Gift = {
   message?: string;
   intro?: string;
   heroImage?: string;
-  /** Optional round sticker on the poster, e.g. a city name. Decorative. */
-  badge?: string;
+  booking?: GiftBooking;
   sections: GiftSection[];
   links?: GiftLink[];
   signOff: string;
@@ -64,47 +75,32 @@ export const gifts: Gift[] = [
     recipientName: 'Conor & Maria',
     theme: 'cafe',
     title: 'Coffee cupping',
-    subtitle: 'at Café Capitale, with Black Potion Coffee',
-    badge: 'Bruxelles',
-    message:
-      'Happy Christmas, Conor and Maria! A coffee tasting for the two of you at Café Capitale in Brussels. It’s all paid for: just pick a Saturday that suits and email them to confirm it.',
-    sections: [
-      {
-        heading: 'How to book',
-        items: [
-          'Pick one of the Saturdays below',
-          'Email **office@bpc.coffee** to confirm your date',
-          'Save or print your voucher and bring it along',
-        ],
-      },
-      {
-        heading: 'Pick a Saturday',
-        items: [
-          { label: '26 December', detail: '2026' },
-          { label: '2, 16 or 30 January', detail: '2027' },
-          { label: '13 or 27 February', detail: '2027' },
-          { label: '6 or 20 March', detail: '2027' },
-        ],
-      },
-      {
-        heading: 'The details',
-        items: [
-          { label: 'Guided coffee cupping', detail: 'For two' },
-          { label: 'Time', detail: '09:30 – 11:00' },
-          { label: 'Language', detail: 'French / English' },
-          '**Café Capitale**, Rue du Midi 45, 1000 Brussels',
-        ],
-      },
-    ],
+    subtitle: 'at Café Capitale, Brussels',
+    message: 'A coffee tasting for the two of you. It’s all paid for, just pick a Saturday!',
+    booking: {
+      email: 'office@bpc.coffee',
+      dates: [
+        '2026-12-26',
+        '2027-01-02',
+        '2027-01-16',
+        '2027-01-30',
+        '2027-02-13',
+        '2027-02-27',
+        '2027-03-06',
+        '2027-03-20',
+      ],
+      subject: 'Coffee cupping for two: Conor & Maria',
+      body: (date) =>
+        `Bonjour,\r\n\r\nWe have a gift voucher for a coffee cupping for two at Café Capitale, from Eoin. We would like to come on ${date}, 09:30 – 11:00.\r\n\r\nMerci,\r\nConor & Maria`,
+      details: '09:30 – 11:00, in French or English\nRue du Midi 45, 1000 Brussels',
+    },
+    sections: [],
     links: [
-      { href: '/conor-maria-coffee-cupping.pdf', label: 'Open your voucher (PDF)' },
-      {
-        href: `mailto:office@bpc.coffee?subject=${encodeURIComponent('Coffee cupping for two: Conor & Maria')}&body=${encodeURIComponent('Bonjour,\r\n\r\nWe have a gift voucher for a coffee cupping for two at Café Capitale, from Eoin. We would like to come on Saturday [date], 09:30 – 11:00.\r\n\r\nMerci,\r\nConor & Maria')}`,
-        label: 'Email to confirm a date',
-      },
+      { href: '/conor-maria-coffee-cupping.pdf', label: 'Open your voucher' },
       {
         href: 'https://blackpotioncoffee.com/products/coffee-cupping-at-cafe-capitale?variant=58535121060183',
-        label: 'See the coffee tasting',
+        label: 'What’s a cupping?',
+        minor: true,
       },
     ],
     signOff: '— Eoin',

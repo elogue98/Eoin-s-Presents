@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { NightScene } from '../components/Festive';
 import GiftBox from '../components/GiftBox';
 import GiftCard from '../components/GiftCard';
 import { getGiftBySlug, type Gift } from '../data/gifts';
-import { SEASON, SITE_NAME } from '../site';
+import { playBells } from '../jingle';
+import { SITE_NAME } from '../site';
 import NotFoundPage from './NotFoundPage';
 
-/** Matches the sticker-peel + box-burst keyframes in index.css. */
-const OPEN_DURATION_MS = 800;
+/** Matches the lid-off and flash keyframes in index.css. */
+const OPEN_DURATION_MS = 1500;
+const SHAKES_TO_OPEN = 3;
 
-type Phase = 'sealed' | 'opening' | 'open';
+const HINTS = ['Give it a shake!', 'Ooh, something’s rattling…', 'One more, nearly there!', 'Ho ho ho!'];
 
 function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
 function GiftExperience({ gift }: { gift: Gift }) {
-  const [phase, setPhase] = useState<Phase>('sealed');
+  const [shakes, setShakes] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
+  const isOpening = shakes >= SHAKES_TO_OPEN;
 
   useEffect(() => {
     // Keep the tab title free of gift details.
@@ -24,32 +29,38 @@ function GiftExperience({ gift }: { gift: Gift }) {
   }, [gift.recipientName]);
 
   useEffect(() => {
-    if (phase !== 'opening') return;
-    const timer = window.setTimeout(() => setPhase('open'), OPEN_DURATION_MS);
+    if (!isOpening) return;
+    const timer = window.setTimeout(() => setIsOpen(true), OPEN_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [phase]);
+  }, [isOpening]);
 
-  const handleOpen = () => {
-    if (phase !== 'sealed') return;
-    setPhase(prefersReducedMotion() ? 'open' : 'opening');
+  const handleTap = () => {
+    if (isOpening) return;
+    if (prefersReducedMotion()) {
+      setIsOpen(true);
+      return;
+    }
+    playBells(shakes + 1 === SHAKES_TO_OPEN ? 'jingle' : 'rattle');
+    setShakes(shakes + 1);
   };
 
   return (
-    <main className={`stage theme-${gift.theme}`}>
-      {phase === 'open' ? (
+    <main className={`stage stage--night theme-${gift.theme}`}>
+      <NightScene />
+      {isOpen ? (
         <GiftCard gift={gift} />
       ) : (
         <div className="sealed">
-          <p className="tag">{SEASON} · from Eoin</p>
-          <h1 className="shout">
-            For <span className="shout__outline">{gift.recipientName}</span>
+          <h1 className="sealed__title">
+            <span className="sealed__for">A present for</span> {gift.recipientName}
           </h1>
-          <GiftBox isOpening={phase === 'opening'} onOpen={handleOpen} />
-          <p className="sealed__hint" aria-hidden="true">
-            {phase === 'opening' ? 'Here we go…' : '↑ go on, tap it'}
+          <GiftBox shakes={shakes} isOpening={isOpening} onTap={handleTap} />
+          <p className="sealed__hint" aria-live="polite">
+            {HINTS[shakes]}
           </p>
         </div>
       )}
+      {isOpening && <div className="flash" aria-hidden="true" />}
     </main>
   );
 }
