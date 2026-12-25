@@ -40,6 +40,8 @@ export type GiftBooking = {
 export type Gift = {
   slug: string;
   recipientName: string;
+  /** Shown before the name on the card. Defaults to "Happy Christmas". */
+  greeting?: string;
   theme: GiftTheme;
   title: string;
   subtitle?: string;
@@ -81,6 +83,7 @@ export const gifts: Gift[] = [
     // Slug stays 'brother' so Conor's existing link keeps working.
     slug: 'brother',
     recipientName: 'Conor & Maria',
+    greeting: 'Merry Christmas',
     theme: 'cafe',
     title: 'Coffee cupping',
     subtitle: 'at Café Capitale, Brussels',
@@ -128,7 +131,7 @@ export const gifts: Gift[] = [
         'Join us at the tasting table and explore coffees from the current collection. We’ll talk about where they come from, how they were processed, and different ways to brew them. Our tastings are relaxed and small-scale, with plenty of room to ask questions, taste together, and learn a little more about coffee.',
       ],
     },
-    signOff: '— Eoin',
+    signOff: 'Love from Eoin',
   },
   {
     slug: 'mark',

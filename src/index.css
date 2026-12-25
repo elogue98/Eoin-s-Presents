@@ -13,7 +13,7 @@
   --red: #d7263d;
   --green: #0b6e4f;
   --yellow: #ffd23f;
-  --espresso: #3b2218;
+  --berry: #b3162d;
   --crema: #e9a25b;
 
   /* Theme slots (overridden per gift) */
@@ -33,8 +33,8 @@
 }
 
 .theme-cafe {
-  --hero: var(--espresso);
-  --accent: var(--crema);
+  --hero: var(--berry);
+  --accent: var(--yellow);
 }
 
 *,

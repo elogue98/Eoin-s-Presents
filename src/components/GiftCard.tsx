@@ -85,7 +85,7 @@ export function GiftCard({ gift }: { gift: Gift }) {
   return (
     <article className="poster" aria-labelledby="gift-title">
       <header className="poster__hero">
-        <p className="poster__for">Happy Christmas, {gift.recipientName}</p>
+        <p className="poster__for">{gift.greeting ?? 'Happy Christmas'}, {gift.recipientName}</p>
         <h1
           id="gift-title"
           ref={headingRef}
