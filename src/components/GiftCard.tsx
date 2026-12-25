@@ -83,13 +83,21 @@ export function GiftCard({ gift }: { gift: Gift }) {
         </section>
       ))}
 
-      {gift.link && (
-        <a className="button" href={gift.link.href} target="_blank" rel="noopener noreferrer">
-          {gift.link.label}
-          <span className="visually-hidden"> (opens in a new tab)</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      )}
+      {gift.links?.map((link) => {
+        const isMail = link.href.startsWith('mailto:');
+        return (
+          <a
+            key={link.href}
+            className="button"
+            href={link.href}
+            {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}
+          >
+            {link.label}
+            {!isMail && <span className="visually-hidden"> (opens in a new tab)</span>}
+            <span aria-hidden="true">{isMail ? '→' : '↗'}</span>
+          </a>
+        );
+      })}
 
       <footer className="poster__sign">{gift.signOff}</footer>
     </article>

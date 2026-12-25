@@ -2,8 +2,8 @@
  * Gift content. Each gift lives at `/:slug` and is only reachable by its link —
  * the landing page never lists recipients outside local development.
  *
- * Copy rules: no prices, voucher codes or wording that implies anything has
- * already been bought or booked.
+ * Copy rules: no prices or voucher codes, and don't imply anything has been
+ * bought or booked unless it has.
  */
 
 export type GiftTheme = 'evergreen' | 'cafe';
@@ -15,6 +15,8 @@ export type GiftSection = {
   heading: string;
   items: GiftItem[];
 };
+
+export type GiftLink = { href: string; label: string };
 
 export type Gift = {
   slug: string;
@@ -29,7 +31,7 @@ export type Gift = {
   /** Optional round sticker on the poster, e.g. a city name. Decorative. */
   badge?: string;
   sections: GiftSection[];
-  link?: { href: string; label: string };
+  links?: GiftLink[];
   signOff: string;
 };
 
@@ -59,25 +61,50 @@ export const gifts: Gift[] = [
   {
     // Slug stays 'brother' so Conor's existing link keeps working.
     slug: 'brother',
-    recipientName: 'Conor',
+    recipientName: 'Conor & Maria',
     theme: 'cafe',
     title: 'Coffee cupping',
     subtitle: 'at Café Capitale, with Black Potion Coffee',
     badge: 'Bruxelles',
     message:
-      'Happy Christmas, Conor! A wee something for when you get to Brussels: a coffee tasting and a look around the roastery at Café Capitale. You can pick a Saturday once you’re settled.',
+      'Happy Christmas, Conor and Maria! A coffee tasting for the two of you at Café Capitale in Brussels. It’s all paid for: just pick a Saturday that suits and email them to confirm it.',
     sections: [
       {
-        heading: 'On the menu',
+        heading: 'How to book',
         items: [
-          { label: 'Guided coffee cupping', detail: 'Tasting' },
-          { label: 'A look around the roastery', detail: 'Tour' },
-          { label: 'Start to finish', detail: 'Up to 75 min' },
+          'Pick one of the Saturdays below',
+          'Email **office@bpc.coffee** to confirm your date',
+          'Save or print your voucher and bring it along',
         ],
       },
       {
-        heading: 'When',
-        items: [{ label: 'Open date', detail: 'Your pick' }],
+        heading: 'Pick a Saturday',
+        items: [
+          { label: '26 December', detail: '2026' },
+          { label: '2, 16 or 30 January', detail: '2027' },
+          { label: '13 or 27 February', detail: '2027' },
+          { label: '6 or 20 March', detail: '2027' },
+        ],
+      },
+      {
+        heading: 'The details',
+        items: [
+          { label: 'Guided coffee cupping', detail: 'For two' },
+          { label: 'Time', detail: '09:30 – 11:00' },
+          { label: 'Language', detail: 'French / English' },
+          '**Café Capitale**, Rue du Midi 45, 1000 Brussels',
+        ],
+      },
+    ],
+    links: [
+      { href: '/conor-maria-coffee-cupping.pdf', label: 'Open your voucher (PDF)' },
+      {
+        href: `mailto:office@bpc.coffee?subject=${encodeURIComponent('Coffee cupping for two: Conor & Maria')}&body=${encodeURIComponent('Bonjour,\r\n\r\nWe have a gift voucher for a coffee cupping for two at Café Capitale, from Eoin. We would like to come on Saturday [date], 09:30 – 11:00.\r\n\r\nMerci,\r\nConor & Maria')}`,
+        label: 'Email to confirm a date',
+      },
+      {
+        href: 'https://blackpotioncoffee.com/products/coffee-cupping-at-cafe-capitale?variant=58535121060183',
+        label: 'See the coffee tasting',
       },
     ],
     signOff: '— Eoin',

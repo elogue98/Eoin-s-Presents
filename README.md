@@ -18,7 +18,7 @@ The dev server will print the local URL (typically `http://localhost:5173`). Rou
 
 1. Add an entry to `src/data/gifts.ts` with a unique `slug`, a `theme` (`evergreen` or `cafe`) and the gift content.
 2. Optionally drop a hero image into `public/` and reference it via `heroImage`.
-3. Keep prices, voucher codes and "booked" wording off the card.
+3. Keep prices and voucher codes off the card, and only say something is paid for or booked if it is.
 4. Start the dev server and open `/:slug` to test the reveal.
 
 ## Deploying
