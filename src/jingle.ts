@@ -61,6 +61,7 @@ function sleighBell(ctx: AudioContext, out: AudioNode, start: number, volume: nu
 const C5 = 523.25;
 const D5 = 587.33;
 const E5 = 659.25;
+const F5 = 698.46;
 const G5 = 783.99;
 const C6 = 1046.5;
 const E6 = 1318.5;
@@ -71,19 +72,54 @@ const SHAKE_RUNS = [
   [E5, G5, C6, E6],
 ];
 
-/** "Jingle Bells" as [note, beat] pairs. */
-const JINGLE_BELLS = [
+type Tune = [note: number, beat: number][];
+
+/** The part of the "Jingle Bells" chorus that is played twice (beats 0 to 24). */
+const VERSE: Tune = [
+  // Jingle bells, jingle bells
   [E5, 0],
   [E5, 1],
   [E5, 2],
   [E5, 4],
   [E5, 5],
   [E5, 6],
+  // Jingle all the way
   [E5, 8],
   [G5, 9],
   [C5, 10],
   [D5, 11.5],
   [E5, 12],
+  // Oh what fun it is to ride in a
+  [F5, 16],
+  [F5, 17],
+  [F5, 18],
+  [F5, 19.5],
+  [F5, 20],
+  [E5, 21],
+  [E5, 22],
+  [E5, 23],
+  [E5, 23.5],
+];
+
+/** The whole chorus: 16 bars, about 12 seconds. */
+const CHORUS: Tune = [
+  ...VERSE,
+  // One-horse open sleigh, hey!
+  [E5, 24],
+  [D5, 25],
+  [D5, 26],
+  [E5, 27],
+  [D5, 28],
+  [G5, 30],
+  ...VERSE.map(([note, beat]): Tune[number] => [note, beat + 32]),
+  // One-horse open sleigh!
+  [G5, 56],
+  [G5, 57],
+  [F5, 58],
+  [D5, 59],
+  [C5, 60],
+  [E5, 60],
+  [C6, 60],
 ];
 
 function play(notes: (ctx: AudioContext, out: AudioNode, now: number) => void) {
@@ -110,7 +146,7 @@ export function playShake(shake: number) {
 export function playJingleBells() {
   const beat = 0.19;
   play((ctx, out, now) => {
-    for (const [note, at] of JINGLE_BELLS) chime(ctx, out, note, now + at * beat, 0.13);
-    for (let i = 0; i <= 12; i += 2) sleighBell(ctx, out, now + i * beat, 0.06);
+    for (const [note, at] of CHORUS) chime(ctx, out, note, now + at * beat, 0.13);
+    for (let i = 0; i <= 60; i += 2) sleighBell(ctx, out, now + i * beat, 0.06);
   });
 }
